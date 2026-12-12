@@ -1,0 +1,15 @@
+class AppError extends Error {
+  /**
+   * Operational application error rendered consistently by centralized error middleware.
+   */
+  constructor(statusCode, code, message, details = null) {
+    super(message);
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
+    this.isOperational = true;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+module.exports = AppError;

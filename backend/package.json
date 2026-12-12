@@ -1,0 +1,40 @@
+{
+  "name": "marketpulse-backend",
+  "version": "0.1.0",
+  "description": "MarketPulse REST API and real-time backend server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "bootstrap:admin": "node src/scripts/bootstrapAdmin.js",
+    "db:init": "node src/scripts/initDatabase.js",
+    "test:db:integration": "node src/scripts/dbMemoryIntegrationCheck.js",
+    "test:db:atlas": "node src/scripts/dbIntegrationCheck.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^12.0.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.12"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "clearMocks": true
+  }
+}

@@ -1,0 +1,21 @@
+const express = require('express');
+const controller = require('../controllers/campaignController');
+const authenticate = require('../middleware/authMiddleware');
+const { authorizeRoles } = require('../middleware/rbacMiddleware');
+const validateRequest = require('../middleware/validateRequest');
+const validateObjectId = require('../middleware/validateObjectId');
+const { ROLES } = require('../constants/roles');
+const schemas = require('../validators/campaignValidator');
+
+const router = express.Router();
+router.use(authenticate, authorizeRoles(ROLES.ADMIN, ROLES.MARKETING_MANAGER));
+router.get('/', validateRequest(schemas.listCampaignsQuery, 'query'), controller.list);
+router.post('/', validateRequest(schemas.createCampaign), controller.create);
+router.get('/:id/accounts', validateObjectId('id'), validateRequest(schemas.accountsQuery, 'query'), controller.accounts);
+router.post('/:id/accounts', validateObjectId('id'), validateRequest(schemas.addAccounts), controller.addAccounts);
+router.delete('/:id/accounts/:companyId', validateObjectId('id'), validateObjectId('companyId'), controller.removeAccount);
+router.get('/:id', validateObjectId('id'), controller.details);
+router.put('/:id', validateObjectId('id'), validateRequest(schemas.updateCampaign), controller.update);
+router.patch('/:id/status', validateObjectId('id'), validateRequest(schemas.status), controller.status);
+router.delete('/:id', validateObjectId('id'), controller.archive);
+module.exports = router;
